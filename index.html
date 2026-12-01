@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tela Inicial</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div id="titulo">
         <H1> Souvenir list</H1>
     </div>
-    <form action="">
-        <div class="div-row">
-            <label for="lista" style="font-size: 24px;"><strong>Nova Lista: </strong></label>
-            <input type="text" id="lista" name="lista" required >
+    <form action="" id="forms">
+        <div id="div-lista">
+            <label for="nome-lista" style="font-size: 24px;"><strong>Nova Lista: </strong></label>
+            <input type="text" id="nome-lista" name="nome-lista" required>
+            <button>Finalizar</button>
         </div>
         <br>
         <label for="nome-obra">Nome da obra:</label>
@@ -23,68 +26,71 @@
             <div class="div-row">
                 <label for="historia">História:</label>
                 <select name="historia" id="historia">
-                    <option value="">Muito bom</option>
-                    <option value="">Bom</option>
-                    <option value="">Mediano</option>
-                    <option value="">Ruim</option>
-                    <option value="">Muito ruim</option>
+                    <option value="Muito bom">Muito bom</option>
+                    <option value="Bom">Bom</option>
+                    <option value="Mediano">Mediano</option>
+                    <option value="Ruim">Ruim</option>
+                    <option value="Muito ruim">Muito ruim</option>
                 </select>
             </div>
 
             <div class="div-row">
                 <label for="arte">Direção de arte:</label>
                 <select name="arte" id="arte">
-                    <option value="">Muito bom</option>
-                    <option value="">Bom</option>
-                    <option value="">Mediano</option>
-                    <option value="">Ruim</option>
-                    <option value="">Muito ruim</option>
+                    <option value="Muito bom">Muito bom</option>
+                    <option value="Bom">Bom</option>
+                    <option value="Mediano">Mediano</option>
+                    <option value="Ruim">Ruim</option>
+                    <option value="Muito ruim">Muito ruim</option>
                 </select>
             </div>
 
             <div class="div-row">
                 <label for="constancia">Constância:</label>
                 <select name="constancia" id="constancia">
-                    <option value="">Muito bom</option>
-                    <option value="">Bom</option>
-                    <option value="">Mediano</option>
-                    <option value="">Ruim</option>
-                    <option value="">Muito ruim</option>
+                    <option value="Muito bom">Muito bom</option>
+                    <option value="Bom">Bom</option>
+                    <option value="Mediano">Mediano</option>
+                    <option value="Ruim">Ruim</option>
+                    <option value="Muito ruim">Muito ruim</option>
                 </select>
             </div>
 
             <div class="div-row">
                 <label for="trilha-sonora">Trilha sonora:</label>
                 <select name="trilha-sonora" id="trilha-sonora">
-                    <option value="">Muito bom</option>
-                    <option value="">Bom</option>
-                    <option value="">Mediano</option>
-                    <option value="">Ruim</option>
-                    <option value="">Muito ruim</option>
+                    <option value="Muito bom">Muito bom</option>
+                    <option value="Bom">Bom</option>
+                    <option value="Mediano">Mediano</option>
+                    <option value="Ruim">Ruim</option>
+                    <option value="Muito ruim">Muito ruim</option>
                 </select>
             </div>
 
             <div class="div-row">
                 <label for="avaliacao">Avaliação:</label>
-                <select name="trilha-sonora" id="trilha-sonora">
-                    <option value="">5</option>
-                    <option value="">4</option>
-                    <option value="">3</option>
-                    <option value="">2</option>
-                    <option value="">1</option>
+                <select name="avaliacao" id="avaliacao">
+                    <option value="5">5</option>
+                    <option value="4">4</option>
+                    <option value="3">3</option>
+                    <option value="2">2</option>
+                    <option value="1">1</option>
                 </select>
             </div>
             <br>
-            <button>Concluir</button>
+            <div class="div-row">
+                <input type="button" value="Adcionar" id="adicionar" name="adicionar">
+            </div>
         </div>
     </form>
     <br>
     <table>
         <thead>
             <tr>
-                <th>Nome</th>
+                <th colspan="6" id="titulo-lista">Nome da lista</th>
             </tr>
             <tr>
+                <th>Nome</th>
                 <th>História</th>
                 <th>Direção de arte</th>
                 <th>Constância</th>
@@ -92,8 +98,8 @@
                 <th>Avaliação</th>
             </tr>
         </thead>
-        <tbody>
-            
+        <tbody id="corpo">
+
         </tbody>
     </table>
     <br>
@@ -101,4 +107,5 @@
     <h2>Listas Criadas</h2>
     <script src="script.js"></script>
 </body>
+
 </html>
