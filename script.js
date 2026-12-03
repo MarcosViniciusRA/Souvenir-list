@@ -5,6 +5,7 @@ const API_URL = "https://6b0619ac57fa1297bb557174.mockapi.io/api/listas"
 let obraExistente = false
 
 let obrasLista = []
+let obraEmEdicao = null
 
 function criarBotaoEditar() {
     const botao = document.createElement("button");
@@ -17,7 +18,7 @@ function criarBotaoEditar() {
     return botao;
 }
 
-function criarBotaoExcluir() {
+function criarbotaoRemover() {
     const botao = document.createElement("button");
     botao.textContent = "Excluir";
     botao.type = "button";
@@ -28,7 +29,9 @@ function criarBotaoExcluir() {
     return botao;
 }
 
-form.addEventListener("input", () => {
+form.addEventListener("input", (event) => {
+    event.preventDefault();
+
     const nomeLista = document.getElementById("nome-lista").value;
     const tituloLista = document.getElementById("titulo-lista");
 
@@ -38,10 +41,10 @@ form.addEventListener("input", () => {
 function aplicandoNota(avaliacao) {
     switch (avaliacao) {
         case "Muito bom": return 1.25;
-        case "Bom":       return 1;
-        case "Mediano":   return 0.75;
-        case "Ruim":      return 0.5;
-        default:          return 0.25; // Muito ruim
+        case "Bom": return 1;
+        case "Mediano": return 0.75;
+        case "Ruim": return 0.5;
+        default: return 0.25; // Muito ruim
     }
 }
 
@@ -53,6 +56,31 @@ function calcularNotaTotal(historia, arte, constancia, musica, avaliacao) {
         aplicandoNota(musica) +
         Number(avaliacao)
     );
+}
+
+function preencherFormulario(obra) {
+    document.getElementById("nome-obra").value = obra.nome;
+    document.getElementById("historia").value = obra.historia;
+    document.getElementById("arte").value = obra.arte;
+    document.getElementById("constancia").value = obra.constancia;
+    document.getElementById("trilha-sonora").value = obra.musica;
+    document.getElementById("avaliacao").value = obra.avaliacao;
+}
+
+function limparFormulario() {
+    document.getElementById("nome-obra").value = "";
+    document.getElementById("historia").selectedIndex = 0;
+    document.getElementById("arte").selectedIndex = 0;
+    document.getElementById("constancia").selectedIndex = 0;
+    document.getElementById("trilha-sonora").selectedIndex = 0;
+    document.getElementById("avaliacao").selectedIndex = 0;
+}
+
+function sairDoModoEdicao() {
+    obraEmEdicao = null;
+    botaoAdicionar.value = "Adicionar";
+    document.getElementById("titulo-obra").textContent = "Adicionando Obra"
+    limparFormulario();
 }
 
 botaoAdicionar.addEventListener("click", (event) => {
@@ -67,45 +95,51 @@ botaoAdicionar.addEventListener("click", (event) => {
     const trilhaSonora = document.getElementById("trilha-sonora").value;
     const avaliacao = document.getElementById("avaliacao").value;
 
-    console.log("nota total", notaTotal)
     console.log(obrasLista)
 
-    obrasLista.forEach(obra => {
-        if (obra.nome.toUpperCase() === nomeObra.toUpperCase()) {
-            obraExistente = true
-        }
-    })
+    const nomeDuplicado = obrasLista.some(obra =>
+        obra.nome.toUpperCase() === nomeObra.toUpperCase() &&
+        obra.nome !== obraEmEdicao
+    );
 
     if (!nomeObra) {
         alert("Coloque o nome de uma obra")
+        return;
     }
 
-    else {
-
-        if (obraExistente) {
-            alert(`A obra ${nomeObra} ja existe`)
-            obraExistente = false
-        }
-        else {
-            obrasLista.push(
-                {
-                    nome: nomeObra,
-                    historia: historia,
-                    arte: direcaoDeArte,
-                    constancia: constancia,
-                    musica: trilhaSonora,
-                    avaliacao: avaliacao,
-                    nota: calcularNotaTotal(historia,direcaoDeArte,constancia,trilhaSonora,avaliacao)
-                }
-            )
-        }
+    if (nomeDuplicado) {
+        alert(`A obra ${nomeObra} ja existe`)
+        return
     }
+
+    const novaObra = {
+        nome: nomeObra,
+        historia: historia,
+        arte: direcaoDeArte,
+        constancia: constancia,
+        musica: trilhaSonora,
+        avaliacao: avaliacao,
+        nota: calcularNotaTotal(historia, direcaoDeArte, constancia, trilhaSonora, avaliacao)
+    };
+
+    if (obraEmEdicao !== null) {
+        // ATUALIZA a obra existente
+        const indice = obrasLista.findIndex(obra => obra.nome === obraEmEdicao);
+        if (indice !== -1) {
+            obrasLista[indice] = novaObra;
+        }
+    } else {
+        // ADICIONA uma obra nova
+        obrasLista.push(novaObra);
+    }
+
+    sairDoModoEdicao(); // volta o botão para "Adicionar" e limpa o formulário
 
     obrasLista.forEach(obra => {
-        
+
         const botaoEditar = criarBotaoEditar();
-        const botaoExcluir = criarBotaoExcluir();
-        
+        const botaoRemover = criarbotaoRemover();
+
         const linha = tbody.insertRow();
         linha.insertCell().textContent = obra.nome;
         linha.insertCell().textContent = obra.historia;
@@ -114,21 +148,27 @@ botaoAdicionar.addEventListener("click", (event) => {
         linha.insertCell().textContent = obra.musica;
         linha.insertCell().textContent = obra.avaliacao;
         linha.insertCell().appendChild(botaoEditar);
-        linha.insertCell().appendChild(botaoExcluir);
+        linha.insertCell().appendChild(botaoRemover);
 
         botaoEditar.addEventListener("click", () => {
-
+            preencherFormulario(obra);
+            obraEmEdicao = obra.nome;
+            botaoAdicionar.value = "Salvar edição";
+            document.getElementById("titulo-obra").textContent = "Editando Obra"
+            document.getElementById("nome-obra").focus();
         });
 
-        botaoExcluir.addEventListener("click", () => {
+        botaoRemover.addEventListener("click", () => {
             console.log(obra.nome, "Excluida")
+            if(!confirm(`Você realmente deseja remover a obra ${obra.nome}?`)){
+                return
+            }
             obrasLista = obrasLista.filter(item => item.nome !== obra.nome);
             linha.remove(); // remove a linha da tela também
             console.log(obrasLista)
         });
     })
 
-    notaTotal = 0
 });
 
 form.addEventListener("submit", async function (event) {
@@ -160,7 +200,7 @@ form.addEventListener("submit", async function (event) {
 
     } catch (erro) {
         console.error("Não foi possivel salvar a lista:", erro);
-        alert("Erro emsalvar a lista.")
+        alert("Erro em salvar a lista.")
     }
 
 });
