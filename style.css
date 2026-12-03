@@ -5,7 +5,8 @@
 
 #div-lista{
     display: flex;
-    gap: 5px;
+    justify-content: center;
+    gap: 100px;
 }
 #div-lista input{
     border: none;

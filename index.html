@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 
 <head>
     <meta charset="UTF-8">
@@ -12,15 +12,26 @@
     <div id="titulo">
         <H1> Souvenir list</H1>
     </div>
+    <hr>
+    <div id="titulo">
+        <h2>Criando lista</h2>
+    </div>
     <form action="https://6b0619ac57fa1297bb557174.mockapi.io/api/" method="post" id="forms">
         <div id="div-lista">
-            <label for="nome-lista" style="font-size: 24px;"><strong>Nova Lista: </strong></label>
-            <input type="text" id="nome-lista" name="nome-lista" required>
+            <div>
+                <label for="nome-lista" style="font-size: 20px;"><strong>Nome da Lista: </strong></label>
+                <input type="text" id="nome-lista" name="nome-lista" placeholder="Digite o nome da lista" required>
+            </div>
             <button>Finalizar</button>
         </div>
         <br>
+        <div id="titulo">
+            <h2 id="h2">Adicionando Obra</h2>
+        </div>
+        
         <label for="nome-obra">Nome da obra:</label>
-        <input type="text" id="nome-obra" name="nome-obra" required>
+        <input type="text" id="nome-obra" name="nome-obra" placeholder="Digite o nome da obra" required>
+        <br>
         <br>
         <div class="div-forms">
             <div class="div-row">
@@ -79,7 +90,7 @@
             </div>
             <br>
             <div class="div-row">
-                <input type="button" value="Adcionar" id="adicionar" name="adicionar">
+                <input type="button" value="Adicionar" id="adicionar" name="adicionar">
             </div>
         </div>
     </form>
@@ -87,7 +98,7 @@
     <table>
         <thead>
             <tr>
-                <th colspan="6" id="titulo-lista">Nome da lista</th>
+                <th colspan="8" id="titulo-lista">Nome da lista</th>
             </tr>
             <tr>
                 <th>Nome</th>
@@ -96,6 +107,8 @@
                 <th>Constância</th>
                 <th>Trilha sonora</th>
                 <th>Avaliação</th>
+                <th></th>
+                <th></th>
             </tr>
         </thead>
         <tbody id="corpo">
