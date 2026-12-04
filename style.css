@@ -1,11 +1,16 @@
-#titulo{
+body{
+    display: contents;
+    justify-content: center;
+}
+
+.titulo{
     display: flex;
     justify-content: center;
 }
 
 #div-lista{
     display: flex;
-    justify-content: center;
+    /* justify-content: center; */
     gap: 100px;
 }
 #div-lista input{
@@ -20,6 +25,7 @@
 
 .div-forms{
     display: flex;
+    /* justify-content: center; */
     margin-top: 20px;
     gap: 20px;
 }
@@ -64,3 +70,22 @@ td{
     text-align: center;
     border: solid;
 }
+
+.forms{
+    display: flex;
+    justify-content: center;
+}
+
+/* #div-tabela{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    width: auto;
+
+} */
+
+#div-obra{
+    /* display: flex;
+    justify-content: center; */
+}
+
