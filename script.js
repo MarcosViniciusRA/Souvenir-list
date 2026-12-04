@@ -83,10 +83,42 @@ function sairDoModoEdicao() {
     limparFormulario();
 }
 
-botaoAdicionar.addEventListener("click", (event) => {
-    event.preventDefault();
+function renderizarTabelaObras() {
     tbody.innerHTML = '';
 
+    obrasLista.forEach(obra => {
+        const botaoEditar = criarBotaoEditar();
+        const botaoRemover = criarbotaoRemover();
+
+        const linha = tbody.insertRow();
+        linha.insertCell().textContent = obra.nome;
+        linha.insertCell().textContent = obra.historia;
+        linha.insertCell().textContent = obra.arte;
+        linha.insertCell().textContent = obra.constancia;
+        linha.insertCell().textContent = obra.musica;
+        linha.insertCell().textContent = obra.avaliacao;
+        linha.insertCell().appendChild(botaoEditar);
+        linha.insertCell().appendChild(botaoRemover);
+
+        botaoEditar.addEventListener("click", () => {
+            preencherFormulario(obra);
+            obraEmEdicao = obra.nome;
+            botaoAdicionar.value = "Salvar edição";
+            document.getElementById("titulo-obra").textContent = "Editando Obra";
+            document.getElementById("nome-obra").focus();
+        });
+
+        botaoRemover.addEventListener("click", () => {
+            if (!confirm(`Você realmente deseja remover a obra ${obra.nome}?`)) {
+                return;
+            }
+            obrasLista = obrasLista.filter(item => item.nome !== obra.nome);
+        });
+    });
+}
+
+botaoAdicionar.addEventListener("click", (event) => {
+    event.preventDefault();
 
     const nomeObra = document.getElementById("nome-obra").value.trim();
     const historia = document.getElementById("historia").value;
@@ -103,13 +135,13 @@ botaoAdicionar.addEventListener("click", (event) => {
     );
 
     if (!nomeObra) {
-        alert("Coloque o nome de uma obra")
+        alert("Coloque o nome de uma obra.")
         return;
     }
 
     if (nomeDuplicado) {
-        alert(`A obra ${nomeObra} ja existe`)
-        return
+        alert(`A obra ${nomeObra} ja existe.`)
+        return;
     }
 
     const novaObra = {
@@ -133,48 +165,113 @@ botaoAdicionar.addEventListener("click", (event) => {
         obrasLista.push(novaObra);
     }
 
+    renderizarTabelaObras();
     sairDoModoEdicao(); // volta o botão para "Adicionar" e limpa o formulário
-
-    obrasLista.forEach(obra => {
-
-        const botaoEditar = criarBotaoEditar();
-        const botaoRemover = criarbotaoRemover();
-
-        const linha = tbody.insertRow();
-        linha.insertCell().textContent = obra.nome;
-        linha.insertCell().textContent = obra.historia;
-        linha.insertCell().textContent = obra.arte;
-        linha.insertCell().textContent = obra.constancia;
-        linha.insertCell().textContent = obra.musica;
-        linha.insertCell().textContent = obra.avaliacao;
-        linha.insertCell().appendChild(botaoEditar);
-        linha.insertCell().appendChild(botaoRemover);
-
-        botaoEditar.addEventListener("click", () => {
-            preencherFormulario(obra);
-            obraEmEdicao = obra.nome;
-            botaoAdicionar.value = "Salvar edição";
-            document.getElementById("titulo-obra").textContent = "Editando Obra"
-            document.getElementById("nome-obra").focus();
-        });
-
-        botaoRemover.addEventListener("click", () => {
-            console.log(obra.nome, "Excluida")
-            if(!confirm(`Você realmente deseja remover a obra ${obra.nome}?`)){
-                return
-            }
-            obrasLista = obrasLista.filter(item => item.nome !== obra.nome);
-            linha.remove(); // remove a linha da tela também
-            console.log(obrasLista)
-        });
-    })
-
+    
 });
+
+async function carregarListas() {
+
+    try {
+
+        const resposta = await fetch(API_URL)
+    
+        if (!resposta.ok) {
+            throw new Error(`Erro HTTP: ${resposta.status}`);
+        }
+
+        const dados = await resposta.json();
+        return dados;
+
+    } catch (erro) {
+        console.error("Falha ao buscar dados:", erro.message);
+        return null;
+    }
+
+}
+
+function renderizarListas(listas){
+    // const botoes = document.createElement("div");
+    // const botaoEditarLista = criarBotaoEditar();
+    // const botaoRemoverLista = criarbotaoRemover();
+    const container = document.getElementById("container-listas")
+    container.innerHTML="";
+
+    if (listas.length === 0) {
+        container.textContent="Nenhuma lista criada ainda."
+        return;
+    }
+
+    listas.forEach(lista => {
+        const obras = lista.obras ?? [];
+
+        const details = document.createElement("details");
+
+        const summary = document.createElement("summary");
+        summary.textContent = `${lista.nome} (${obras.length})`;
+        details.appendChild(summary);
+
+        if (obras.length === 0) {
+            const aviso = document.createElement("p");
+            aviso.textContent = "Nenhuma obra nesta lista.";
+            details.appendChild(aviso);
+        } else {
+            const tabela = document.createElement("table");
+
+            // Cabeçalho
+            const thead = tabela.createTHead();
+            const linhaCabecalho = thead.insertRow();
+            ["Nome", "História", "Direção de arte", "Constância", "Trilha sonora", "Avaliação", "Nota"]
+                .forEach((titulo) => {
+                    const th = document.createElement("th");
+                    th.textContent = titulo;
+                    linhaCabecalho.appendChild(th);
+                });
+
+            // Corpo
+            const corpo = tabela.createTBody();
+            obras.forEach((obra) => {
+                const linha = corpo.insertRow();
+                linha.insertCell().textContent = obra.nome;
+                linha.insertCell().textContent = obra.historia;
+                linha.insertCell().textContent = obra.arte;
+                linha.insertCell().textContent = obra.constancia;
+                linha.insertCell().textContent = obra.musica;
+                linha.insertCell().textContent = obra.avaliacao;
+                linha.insertCell().textContent = obra.nota;
+            });
+
+            details.appendChild(tabela);
+        }
+
+        container.appendChild(details);
+        
+    });
+}
+
+async function iniciarListas() {
+    const listas = await carregarListas();
+    renderizarListas(listas ?? []);
+}
+
+iniciarListas();
 
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const nomeLista = document.getElementById("nome-lista").value.trim();
+
+    const listasExistentes = await carregarListas() ?? [];
+    const listaDuplicada = listasExistentes.some(lista =>
+        lista.nome.toUpperCase() === nomeLista.toUpperCase() 
+        // &&
+        // obra.nome !== obraEmEdicao
+        );
+
+    if (listaDuplicada) {
+        alert (`A lista ${nomeLista} ja existe.`)
+        return;
+    }
 
     let lista = {
         nome: nomeLista,
