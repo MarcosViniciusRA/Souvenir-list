@@ -5,6 +5,8 @@ const API_URL = "https://6b0619ac57fa1297bb557174.mockapi.io/api/listas"
 let obraExistente = false
 
 let obrasLista = []
+let listaEmEdicao = null
+let listaEmEdicaoId = null
 let obraEmEdicao = null
 
 function criarBotaoEditar() {
@@ -44,7 +46,7 @@ function aplicandoNota(avaliacao) {
         case "Bom": return 1;
         case "Mediano": return 0.75;
         case "Ruim": return 0.5;
-        default: return 0.25; // Muito ruim
+        default: return 0.25;
     }
 }
 
@@ -159,6 +161,7 @@ botaoAdicionar.addEventListener("click", (event) => {
         const indice = obrasLista.findIndex(obra => obra.nome === obraEmEdicao);
         if (indice !== -1) {
             obrasLista[indice] = novaObra;
+            alert("Edição realizada!")
         }
     } else {
         // ADICIONA uma obra nova
@@ -167,7 +170,7 @@ botaoAdicionar.addEventListener("click", (event) => {
 
     renderizarTabelaObras();
     sairDoModoEdicao(); // volta o botão para "Adicionar" e limpa o formulário
-    
+
 });
 
 async function carregarListas() {
@@ -175,7 +178,7 @@ async function carregarListas() {
     try {
 
         const resposta = await fetch(API_URL)
-    
+
         if (!resposta.ok) {
             throw new Error(`Erro HTTP: ${resposta.status}`);
         }
@@ -190,15 +193,44 @@ async function carregarListas() {
 
 }
 
-function renderizarListas(listas){
-    // const botoes = document.createElement("div");
-    // const botaoEditarLista = criarBotaoEditar();
-    // const botaoRemoverLista = criarbotaoRemover();
+function editarLista(lista) {
+    listaEmEdicaoId = lista.id
+    listaEmEdicao = lista.nome;
+    obrasLista = [...(lista.obras ?? [])]; // copia, para não alterar o original
+
+    document.getElementById("h2-lista").textContent = "Editando Lista"
+    document.getElementById("botao-finalizar").textContent = "Finalizar edição"
+    document.getElementById("nome-lista").value = lista.nome;
+    document.getElementById("titulo-lista").textContent = lista.nome;
+
+    renderizarTabelaObras();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function removerLista(lista) {
+    if (!confirm(`Você realmente deseja remover a lista ${lista.nome}?`)){
+        return;
+    }
+    try{
+        const resposta = await fetch (`${API_URL}/${lista.id}`, {
+            method: "DELETE"
+        })
+
+        if (!resposta.ok) {
+            throw Error(`Erro HTTP: ${resposta.status}`)
+        }
+
+        iniciarListas();
+    } catch(erro){}
+}
+
+function renderizarListas(listas) {
+
     const container = document.getElementById("container-listas")
-    container.innerHTML="";
+    container.innerHTML = "";
 
     if (listas.length === 0) {
-        container.textContent="Nenhuma lista criada ainda."
+        container.textContent = "Nenhuma lista criada ainda."
         return;
     }
 
@@ -243,9 +275,22 @@ function renderizarListas(listas){
 
             details.appendChild(tabela);
         }
+        const botoes = document.createElement("div");
+        const botaoEditarLista = criarBotaoEditar();
+        const botaoRemoverLista = criarbotaoRemover();
 
         container.appendChild(details);
         
+        botoes.appendChild(botaoEditarLista)
+        botoes.appendChild(botaoRemoverLista)
+        details.appendChild(botoes)
+        
+        botaoEditarLista.addEventListener("click", ()=>{
+            editarLista(lista);
+        });
+        botaoRemoverLista.addEventListener("click", ()=>{
+            removerLista(lista);
+        });
     });
 }
 
@@ -263,13 +308,12 @@ form.addEventListener("submit", async function (event) {
 
     const listasExistentes = await carregarListas() ?? [];
     const listaDuplicada = listasExistentes.some(lista =>
-        lista.nome.toUpperCase() === nomeLista.toUpperCase() 
-        // &&
-        // obra.nome !== obraEmEdicao
-        );
+        lista.nome.toUpperCase() === nomeLista.toUpperCase() &&
+        lista.nome != listaEmEdicao
+    );
 
     if (listaDuplicada) {
-        alert (`A lista ${nomeLista} ja existe.`)
+        alert(`A lista ${nomeLista} ja existe.`)
         return;
     }
 
@@ -279,8 +323,12 @@ form.addEventListener("submit", async function (event) {
     }
 
     try {
-        const resposta = await fetch(API_URL, {
-            method: "POST",
+
+        const url = listaEmEdicao ? `${API_URL}/${listaEmEdicaoId}` : API_URL;
+        const metodo = listaEmEdicao ? "PUT" : "POST";
+
+        const resposta = await fetch(url, {
+            method: metodo,
             headers: {
                 "Content-Type": "application/json"
             },
