@@ -3,6 +3,9 @@ body{
     justify-content: center;
 }
 
+summary {
+ margin-bottom: 20px ;
+}
 .titulo{
     display: flex;
     justify-content: center;
