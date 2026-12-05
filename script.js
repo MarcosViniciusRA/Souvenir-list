@@ -6,6 +6,7 @@ const API_URL = "https://6b0619ac57fa1297bb557174.mockapi.io/api/listas"
 let obraExistente = false
 
 let obrasLista = []
+let listaFiltrada = null
 let listaEmEdicao = null
 let listaEmEdicaoId = null
 let obraEmEdicao = null
@@ -23,11 +24,11 @@ function criarBotaoEditar() {
 
 function criarbotaoRemover() {
     const botao = document.createElement("button");
-    botao.textContent = "Excluir";
+    botao.textContent = "Remover";
     botao.type = "button";
     botao.style.marginRight = "5px";
     botao.style.marginLeft = "20px";
-    botao.style.width = "55px";
+    botao.style.width = "alto";
     botao.style.backgroundColor = "#dc3e04";
     return botao;
 }
@@ -175,16 +176,30 @@ botaoAdicionar.addEventListener("click", (event) => {
 
 });
 
-botaoFiltrar.addEventListener("click", () => {
+botaoFiltrar.addEventListener("click", async (event) => {
+    event.preventDefault();
 
-    const filtro = document.getElementById("filtro").value;
+    const filtro = document.getElementById("filtro").value.trim();
+
+    const listas = await carregarListas(filtro);
+    renderizarListas(listas ?? []);
+
+    const botaoRemover = criarbotaoRemover();
+
+    document.getElementById("div-filtro").appendChild(botaoRemover).textContent = "Cancelar busca"
+
+    botaoRemover.addEventListener("click", ()=>{
+        window.location.reload();
+    });
 });
 
-async function carregarListas() {
-
+async function carregarListas(nomeLista) {
+    
+    const url = nomeLista ? `${API_URL}?nome=${encodeURIComponent(nomeLista)}`:
+                API_URL;
     try {
 
-        const resposta = await fetch(API_URL)
+        const resposta = await fetch(url)
 
         if (!resposta.ok) {
             throw new Error(`Erro HTTP: ${resposta.status}`);
