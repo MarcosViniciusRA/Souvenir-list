@@ -16,6 +16,13 @@ summary {
     /* justify-content: center; */
     gap: 100px;
 }
+
+#div-filtro{
+    display: flex;
+    /* justify-content: center; */
+    gap: 100px;
+}
+
 #div-lista input{
     border: none;
     border-bottom: solid 1px;
