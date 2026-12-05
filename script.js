@@ -1,4 +1,5 @@
 const botaoAdicionar = document.getElementById("adicionar");
+const botaoFiltrar = document.getElementById("botao-filtro");
 const form = document.getElementById("forms");
 const tbody = document.getElementById("corpo");
 const API_URL = "https://6b0619ac57fa1297bb557174.mockapi.io/api/listas"
@@ -115,6 +116,7 @@ function renderizarTabelaObras() {
                 return;
             }
             obrasLista = obrasLista.filter(item => item.nome !== obra.nome);
+            renderizarTabelaObras();
         });
     });
 }
@@ -171,6 +173,11 @@ botaoAdicionar.addEventListener("click", (event) => {
     renderizarTabelaObras();
     sairDoModoEdicao(); // volta o botão para "Adicionar" e limpa o formulário
 
+});
+
+botaoFiltrar.addEventListener("click", () => {
+
+    const filtro = document.getElementById("filtro").value;
 });
 
 async function carregarListas() {
