@@ -1,0 +1,250 @@
+{
+  "info": {
+    "_postman_id": "741c34d9-8c7a-4499-85cc-9cdfd2731b47",
+    "name": "Souvenir list Collection",
+    "description": "# API de Listas de Obras\n\nAPI REST (MockAPI) para gerenciar listas de obras (filmes, animes etc.) e as avaliações de cada obra.\n\n**Base URL:** `https://6b0619ac57fa1297bb557174.mockapi.io/api`  \n**Recurso:** `/listas`  \n**Formato:** JSON (`Content-Type: application/json`)  \n**Autenticação:** não requer\n\n---\n\n## Endpoints\n\n| Método | Rota | Descrição |\n| --- | --- | --- |\n| GET | `/listas` | Retorna todas as listas |\n| GET | `/listas/:id` | Retorna uma lista pelo id |\n| POST | `/listas` | Cria uma nova lista |\n| PUT | `/listas/:id` | Atualiza uma lista (substitui os campos enviados) |\n| DELETE | `/listas/:id` | Remove uma lista |\n\n---\n\n## Estrutura da Lista\n\n| Campo | Tipo | Descrição |\n| --- | --- | --- |\n| `id` | string | Gerado automaticamente pelo servidor |\n| `nome` | string | Nome da lista (ex.: \"Filme\", \"Anime\") |\n| `obras` | array | Obras da lista. Pode ser vazio ou ausente |\n\n## Estrutura da Obra (item de `obras`)\n\n| Campo | Tipo | Descrição |\n| --- | --- | --- |\n| `nome` | string | Nome da obra |\n| `historia` | string | Avaliação da história (ex.: \"Muito bom\", \"Bom\", \"Mediano\") |\n| `arte` | string | Avaliação da arte |\n| `constancia` | string | Avaliação da constância |\n| `musica` | string | Avaliação da música |\n| `avaliacao` | string | Avaliação geral (ex.: \"5\") |\n| `nota` | number | Nota final calculada (ex.: 10, 8.25) |\n\n---\n\n## Exemplos\n\n**POST /listas**\n\n``` json\n{\n  \"nome\": \"Série\",\n  \"obras\": [\n    {\n      \"nome\": \"Exemplo\",\n      \"historia\": \"Muito bom\",\n      \"arte\": \"Bom\",\n      \"constancia\": \"Mediano\",\n      \"musica\": \"Muito bom\",\n      \"avaliacao\": \"4\",\n      \"nota\": 8.5\n    }\n  ]\n}\n\n ```\n\n**PUT /listas/1** (atualiza apenas o nome)\n\n``` json\n{ \"nome\": \"Filmes\" }\n\n ```\n\n---\n\n## Respostas\n\n| Código | Significado |\n| --- | --- |\n| 200 | Sucesso (GET, PUT, DELETE) |\n| 201 | Lista criada (POST) |\n| 404 | Lista não encontrada |\n\n---\n\n## Observações\n\n- Nem toda lista possui o campo `obras`. Trate como array vazio no cliente (`lista.obras ?? []`).\n    \n- `avaliacao` é string e `nota` é número.\n    \n- O PUT pode sobrescrever o recurso. Envie o objeto completo (incluindo `obras`) para não perder dados.\n    \n- É uma API de testes (MockAPI): os dados são públicos e podem ser alterados ou apagados por qualquer pessoa.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60768288",
+    "_collection_link": "https://go.postman.co/collection/60768288-741c34d9-8c7a-4499-85cc-9cdfd2731b47?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Buscar listas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b0619ac57fa1297bb557174.mockapi.io/api/listas",
+          "protocol": "https",
+          "host": [
+            "6b0619ac57fa1297bb557174",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "api",
+            "listas"
+          ]
+        },
+        "description": "Usado para buscar os dados das listas."
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar lista especifica",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b0619ac57fa1297bb557174.mockapi.io/api/listas",
+          "protocol": "https",
+          "host": [
+            "6b0619ac57fa1297bb557174",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "api",
+            "listas"
+          ]
+        },
+        "description": "Usado para buscar os dados de uma lista expecififca."
+      },
+      "response": []
+    },
+    {
+      "name": "Adicionar lista",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://6b0619ac57fa1297bb557174.mockapi.io/api/listas",
+          "protocol": "https",
+          "host": [
+            "6b0619ac57fa1297bb557174",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "api",
+            "listas"
+          ]
+        },
+        "description": "Usado para adicionar uma nova lista."
+      },
+      "response": [
+        {
+          "name": "Adicionar lista",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://6b0619ac57fa1297bb557174.mockapi.io/api/listas",
+              "protocol": "https",
+              "host": [
+                "6b0619ac57fa1297bb557174",
+                "mockapi",
+                "io"
+              ],
+              "path": [
+                "api",
+                "listas"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "Atualizar lista",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\":\"Atualização teste\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://6b0619ac57fa1297bb557174.mockapi.io/api/listas/",
+          "protocol": "https",
+          "host": [
+            "6b0619ac57fa1297bb557174",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "api",
+            "listas",
+            ""
+          ]
+        },
+        "description": "Usado para atualizar uma lista"
+      },
+      "response": [
+        {
+          "name": "Atualizar lista",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"Atualização teste\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://6b0619ac57fa1297bb557174.mockapi.io/api/listas/",
+              "protocol": "https",
+              "host": [
+                "6b0619ac57fa1297bb557174",
+                "mockapi",
+                "io"
+              ],
+              "path": [
+                "api",
+                "listas",
+                ""
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "Deletar lista",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://6b0619ac57fa1297bb557174.mockapi.io/api/",
+          "protocol": "https",
+          "host": [
+            "6b0619ac57fa1297bb557174",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "api",
+            ""
+          ]
+        },
+        "description": "Usado para deletar uma lista."
+      },
+      "response": []
+    }
+  ]
+}
