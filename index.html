@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tela Inicial</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 
 <body>
@@ -31,8 +31,8 @@
                 <br>
                 <div id="div-obra">
                     <div>
-                        <h2 id="titulo-obra">Adicionando Obra</h2>
-                        <label for="nome-obra">Nome da obra:</label>
+                        <h2 id="titulo-obra">Adicionar Obra</h2>
+                        <label for="nome-obra">Nome da obra</label>
                         <input type="text" id="nome-obra" name="nome-obra" placeholder="Digite o nome da obra">
                     </div>
                 </div>
@@ -41,7 +41,7 @@
                 <br>
                 <div class="div-forms">
                     <div class="div-row">
-                        <label for="historia">História:</label>
+                        <label for="historia">História</label>
                         <select name="historia" id="historia">
                             <option value="Muito bom">Muito bom</option>
                             <option value="Bom">Bom</option>
@@ -52,7 +52,7 @@
                     </div>
                     
                     <div class="div-row">
-                        <label for="arte">Direção de arte: </label>
+                        <label for="arte">Direção de arte </label>
                         <select name="arte" id="arte">
                             <option value="Muito bom">Muito bom</option>
                             <option value="Bom">Bom</option>
@@ -63,7 +63,7 @@
                     </div>
                     
                     <div class="div-row">
-                        <label for="constancia">Constância:</label>
+                        <label for="constancia">Constância</label>
                         <select name="constancia" id="constancia">
                             <option value="Muito bom">Muito bom</option>
                             <option value="Bom">Bom</option>
@@ -74,7 +74,7 @@
                     </div>
                     
                     <div class="div-row">
-                        <label for="trilha-sonora">Trilha sonora:</label>
+                        <label for="trilha-sonora">Trilha sonora</label>
                         <select name="trilha-sonora" id="trilha-sonora">
                             <option value="Muito bom">Muito bom</option>
                             <option value="Bom">Bom</option>
@@ -85,7 +85,7 @@
                     </div>
                     
                     <div class="div-row">
-                        <label for="avaliacao">Avaliação:</label>
+                        <label for="avaliacao">Avaliação</label>
                         <select name="avaliacao" id="avaliacao">
                             <option value="5">5</option>
                             <option value="4">4</option>
@@ -100,32 +100,32 @@
                     </div>
                 </div>
             </form>
+            <br>
+            <br>
+            <div id="div-tabela">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="7" id="titulo-lista">Nome da lista</th>
+                        </tr>
+                        <tr>
+                            <th>Nome</th>
+                            <th>História</th>
+                            <th>Direção de arte</th>
+                            <th>Constância</th>
+                            <th>Trilha sonora</th>
+                            <th>Avaliação</th>
+                            <th style="width: 200px;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo">
+    
+                    </tbody>
+                </table>
+            </div>
         </div>
             
         <br>
-
-        <div id="div-tabela">
-            <table>
-                <thead>
-                    <tr>
-                        <th colspan="7" id="titulo-lista">Nome da lista</th>
-                    </tr>
-                    <tr>
-                        <th>Nome</th>
-                        <th>História</th>
-                        <th>Direção de arte</th>
-                        <th>Constância</th>
-                        <th>Trilha sonora</th>
-                        <th>Avaliação</th>
-                        <th style="width: 200px;">Ações</th>
-                    </tr>
-                </thead>
-                <tbody id="corpo">
-
-                </tbody>
-            </table>
-        </div>
-
         <br>
 
         <hr>
@@ -145,6 +145,6 @@
         </div>
     </main>
 </body>
-<script src="script.js"></script>
+<script src="../js/script.js"></script>
 
 </html>

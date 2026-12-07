@@ -19,7 +19,7 @@ function criarBotaoEditar() {
     botao.style.marginLeft = "20px";
     botao.style.width = "70px";
     botao.style.height = "30px";
-    botao.style.backgroundColor = "#FFDE21";
+    botao.style.backgroundColor = "#c7b02c";
     botao.style.border = "none"
     botao.style.borderRadius = "6px"
     return botao;
@@ -188,6 +188,10 @@ botaoFiltrar.addEventListener("click", async (event) => {
 
     const filtro = document.getElementById("filtro").value.trim();
 
+    if (!filtro){
+        alert("Digite algo para buscar.")
+        return;
+    }
     const listas = await carregarListas(filtro);
     renderizarListas(listas ?? []);
 

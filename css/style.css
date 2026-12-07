@@ -1,0 +1,363 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: black;
+}
+
+main {
+    display: flow-root;
+    align-content: center;
+    background-color: rgb(54, 53, 53);
+    color: #3376b9;
+    padding: 0 clamp(12px, 4vw, 40px) 40px;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.titulo {
+    display: flex;
+    justify-content: center;
+    background-color: #ff8c1a;
+    padding: 0 12px;
+    text-align: center;
+}
+
+.titulo h1 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+/* ---------- Listas criadas (details) ---------- */
+
+summary {
+    width: auto;
+    margin-bottom: 20px;
+    font-size: large;
+    border-top: 10px;
+    color: white;
+    border-bottom: solid #b16d2a;
+    overflow-wrap: anywhere;
+}
+
+details {
+    width: min(1000px, 100%);
+    border: solid #b16d2a;
+    border-radius: 6px;
+    margin-bottom: 50px;
+    transition: 1s;
+    padding: 10px;
+    padding-top: 0%;
+}
+
+:root {
+    interpolate-size: allow-keywords;
+}
+
+details::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+        block-size 0.35s ease,
+        opacity 0.35s ease,
+        content-visibility 0.35s ease allow-discrete;
+}
+
+details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+}
+
+/* ---------- Tipografia e tabelas ---------- */
+
+h2 {
+    color: #ff8c1a;
+}
+
+label {
+    color: white;
+    font-family: sans-serif;
+    font-size: large;
+    -webkit-text-fill-color: white;
+}
+
+table {
+    width: 100%;
+    min-width: 720px; /* abaixo disso o container rola na horizontal */
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: #2c3e50;
+    color: #ffffff;
+    text-align: center;
+    padding: 12px 15px;
+    border: solid #57799b;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+td {
+    text-align: center;
+    color: #e6e6e6;
+    border: 3px solid #555;
+    padding: 8px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+tbody tr:nth-child(even) {
+    background-color: rgba(255, 140, 26, 0.08);
+}
+
+tbody tr:hover {
+    background-color: rgba(255, 140, 26, 0.2);
+}
+
+p {
+    color: white;
+}
+
+/* ---------- Campos ---------- */
+
+input {
+    color: white;
+    border: none;
+    border-bottom: white solid 1px;
+    background-color: rgb(54, 53, 53);
+    max-width: 100%;
+}
+
+input:focus {
+    color: white;
+    border: none;
+    border-bottom: white solid 1px;
+    outline: none;
+}
+
+button {
+    color: white;
+    background-color: #3376b9;
+    border: none;
+    border-radius: 6px;
+}
+
+button:hover {
+    background-color: #306ba7;
+}
+
+button:focus {
+    background-color: #22486e;
+}
+
+select {
+    color: white;
+    background-color: #2c3e50;
+    border: solid 0.5px;
+    max-width: 100%;
+}
+
+#adicionar {
+    color: white;
+    background-color: #3376b9;
+    border: none;
+    border-radius: 6px;
+    height: 20px;
+    margin-top: 15px;
+}
+
+#nome-lista {
+    border-bottom: solid white;
+}
+
+/* ---------- Layout do formulário ---------- */
+
+.centralizar {
+    justify-items: center;
+    width: 100%;
+}
+
+.centralizar > * {
+    min-width: 0;
+}
+
+#container-listas {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#titulo-obra {
+    display: flex;
+    justify-content: center;
+}
+
+#div-lista,
+#div-filtro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px clamp(16px, 6vw, 100px);
+}
+
+#div-lista input {
+    border: none;
+    border-bottom: solid 1px;
+}
+
+#div-lista input:focus {
+    border: none;
+    border-bottom: solid 1px;
+    outline: none;
+}
+
+#div-obra {
+    text-align: center;
+}
+
+.div-forms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 20px;
+}
+
+.div-row {
+    display: grid;
+    gap: 5px;
+}
+
+.div-row input {
+    border: solid 1px;
+}
+
+.div-row input:focus {
+    border: solid 1px;
+}
+
+#div-tabela {
+    width: min(1000px, 100%);
+    overflow-x: auto;
+}
+
+.forms {
+    display: flex;
+    justify-content: center;
+    margin-left: 10%;
+}
+
+/* Os botões criados no JS têm largura fixa inline; aqui eles se ajustam */
+td button {
+    margin: 2px !important;
+}
+
+#div-filtro button {
+    width: auto !important;
+    padding: 0 12px;
+    margin-left: 0 !important;
+}
+
+/* ---------- Tabelas das listas: rolam quando não cabem ---------- */
+
+@media (max-width: 1080px) {
+    details table {
+        display: block;
+        min-width: 0;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    details th,
+    details td {
+        white-space: nowrap;
+    }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 900px) {
+    .div-forms {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .div-forms .div-row:last-child {
+        grid-column: 1 / -1;
+        justify-items: center;
+    }
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 600px) {
+    .div-forms {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #div-lista > div,
+    #div-filtro > div {
+        display: grid;
+        gap: 6px;
+        width: 100%;
+    }
+
+    #div-lista input,
+    #div-filtro input,
+    #div-obra input {
+        width: 100%;
+    }
+
+    #div-lista button,
+    #div-filtro button {
+        min-height: 40px;
+        width: 100% !important;
+    }
+
+    #div-obra input {
+        margin-top: 6px;
+    }
+
+    .div-row select {
+        min-height: 36px;
+    }
+
+    #adicionar {
+        height: 36px;
+        padding: 0 16px;
+    }
+
+    thead th {
+        padding: 10px 8px;
+    }
+
+    details {
+        margin-bottom: 30px;
+    }
+
+    label[style] {
+        font-size: 18px !important;
+    }
+}
+
+/* ---------- Celular pequeno ---------- */
+
+@media (max-width: 380px) {
+    .div-forms {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    details,
+    details::details-content {
+        transition: none;
+    }
+}
