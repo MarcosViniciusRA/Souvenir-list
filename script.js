@@ -17,8 +17,11 @@ function criarBotaoEditar() {
     botao.type = "button";
     botao.style.marginRight = "5px";
     botao.style.marginLeft = "20px";
-    botao.style.width = "55px";
+    botao.style.width = "70px";
+    botao.style.height = "30px";
     botao.style.backgroundColor = "#FFDE21";
+    botao.style.border = "none"
+    botao.style.borderRadius = "6px"
     return botao;
 }
 
@@ -28,8 +31,11 @@ function criarbotaoRemover() {
     botao.type = "button";
     botao.style.marginRight = "5px";
     botao.style.marginLeft = "20px";
-    botao.style.width = "alto";
+    botao.style.width = "70px";
+    botao.style.height = "30px";
     botao.style.backgroundColor = "#dc3e04";
+    botao.style.border = "none"
+    botao.style.borderRadius = "6px"
     return botao;
 }
 
@@ -101,8 +107,9 @@ function renderizarTabelaObras() {
         linha.insertCell().textContent = obra.constancia;
         linha.insertCell().textContent = obra.musica;
         linha.insertCell().textContent = obra.avaliacao;
-        linha.insertCell().appendChild(botaoEditar);
-        linha.insertCell().appendChild(botaoRemover);
+        const celulaAcoes = linha.insertCell();
+        celulaAcoes.appendChild(botaoEditar);
+        celulaAcoes.appendChild(botaoRemover);
 
         botaoEditar.addEventListener("click", () => {
             preencherFormulario(obra);
@@ -262,7 +269,7 @@ function renderizarListas(listas) {
         const details = document.createElement("details");
 
         const summary = document.createElement("summary");
-        summary.textContent = `${lista.nome} (${obras.length})`;
+        summary.textContent = `${lista.nome}`;
         details.appendChild(summary);
 
         if (obras.length === 0) {
@@ -303,8 +310,11 @@ function renderizarListas(listas) {
 
         container.appendChild(details);
         
+        
         botoes.appendChild(botaoEditarLista)
         botoes.appendChild(botaoRemoverLista)
+        botoes.style.marginTop = "20px"
+        botoes.style.marginBottom = "20px"
         details.appendChild(botoes)
         
         botaoEditarLista.addEventListener("click", ()=>{
