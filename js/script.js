@@ -254,7 +254,9 @@ async function removerLista(lista) {
         }
 
         iniciarListas();
-    } catch(erro){}
+    } catch(erro){
+        console.error("Falha ao deleter lista: ", erro.message)
+    }
 }
 
 function renderizarListas(listas) {
