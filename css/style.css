@@ -156,6 +156,7 @@ button:focus {
 }
 
 #botao-finalizar{
+    margin-left: 70%;
     margin-top: 20px;
     width: 100px;
     height: 50px;
@@ -299,6 +300,10 @@ td button {
     .div-forms .div-row:last-child {
         grid-column: 1 / -1;
         justify-items: center;
+    }
+
+    #adicionar{
+        height: 30px;
     }
 }
 
