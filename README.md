@@ -9,7 +9,7 @@ UCs: Codificação para Front-End · Interação com APIs
 
 - **Projeto no mockapi.io:** https://6b0619ac57fa1297bb557174.mockapi.io/api/
 - **Endpoint do recurso:** `https://6b0619ac57fa1297bb557174.mockapi.io/api/listas`
-- **Coleção Postman:** [`Souvenir list Collection.postman_collection.json`]
+- **Coleção Postman:** [`docs/souvenir-list.postman_collection.json`](docs/souvenir-list.postman_collection.json)
 
 ## Tema e campos
 
